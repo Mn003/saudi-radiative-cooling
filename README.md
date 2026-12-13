@@ -6,7 +6,7 @@ Ibdaa 2027 project (Materials Science). This repository replaces the first versi
 For every hour of typical-year weather at four Saudi stations (Dhahran, Jeddah, Al Wajh, Al Baha), the model solves the steady-state energy balance of a passive, sky-facing rooftop surface and predicts its temperature relative to the air. Each material is described by its solar absorptance (alpha) and thermal emissivity (epsilon).
 
 - **Energy balance:** grey-body radiation, clear sky, insulated back.
-- **Sky emissivity:** Berdahl & Fromberg (1982) dew-point correlation; Berdahl & Martin (1984) used as a second model in the uncertainty analysis.
+- **Sky emissivity:** Berdahl & Martin (1984) 24-hour dew-point correlation with apparent solar time (main, chosen after the Solar Village check); Berdahl & Fromberg (1982) kept as the alternative in the uncertainty analysis.
 - **Convection:** standard flat-plate correlations (Incropera et al.), with hourly station pressure.
 - **Solver:** Brent's method (`scipy.optimize.brentq`), bracketed ±100 K around air temperature.
 

@@ -6,6 +6,7 @@ Figure 2  fig_heat_balance.png          the energy balance the model solves (con
 Figure 3  fig_method_flowchart.png      method overview
 Figure 4  fig_results_dT.png            median and IQR of surface-minus-air temperature (results/)
 Figure 5  fig_reflectance_threshold.png solar reflectance needed per station (results/)
+Figure 7  fig_sky_validation.png        measured vs predicted sky infrared, Solar Village (results_validation/)
 """
 import argparse
 import os
@@ -241,18 +242,45 @@ def fig_flowchart(out):
     _box(ax, 7.45, 6.15, 4.1, 1.0, "Materials\n4 PDRC materials + 1 control\nα and ε checked in papers [10, 21, 22]",
          BLF, BL, bold_first=True)
     _box(ax, 5.2, 4.55, 6.6, 1.0, "Energy balance, solved for every hour × material × station\n"
-         "sky emissivity [23] • convection [24, 25] • Brent solver", "#dcebfb", BL, bold_first=True)
+         "sky emissivity [26] • convection [24, 25] • Brent solver", "#dcebfb", BL, bold_first=True)
     _box(ax, 2.05, 2.85, 2.9, 1.0, "Ranking\nObjective 2", BLF, BL, bold_first=True)
     _box(ax, 5.2, 2.85, 2.9, 1.0, "Sensitivity ±0.02\nα threshold • Objective 3", BLF, BL, bold_first=True)
     _box(ax, 8.35, 2.85, 2.9, 1.0, "Uncertainty\nα, ε ±0.02 • L 0.1–10 m\n2 sky models [23, 26]", BLF, BL, bold_first=True)
-    _box(ax, 5.2, 1.1, 8.0, 0.95, "Validation (Objective 4): planned\nrooftop test in Jeddah, model settings fixed "
-         "in advance (Section 8)", "#f5f4f0", MUTED, bold_first=True)
+    _box(ax, 5.2, 1.1, 8.0, 0.95, "Validation (Objective 4): with published data\nsky model vs Solar Village "
+         "[27]: done • cooling power at air temperature [10, 21]: planned", "#f5f4f0", MUTED, bold_first=True)
     _arrow(ax, (2.95, 5.65), (4.0, 5.07), lw=1.6, ms=12)
     _arrow(ax, (7.45, 5.65), (6.4, 5.07), lw=1.6, ms=12)
     for x in (2.05, 5.2, 8.35):
         _arrow(ax, (5.2 + (x - 5.2) * 0.42, 4.03), (x, 3.37), lw=1.6, ms=12)
     _arrow(ax, (5.2, 2.33), (5.2, 1.6), c=MUTED, lw=1.4, ms=11)
     fig.savefig(os.path.join(out, "fig_method_flowchart.png"))
+    plt.close(fig)
+
+
+# ---- Figure 7 ---------------------------------------------------------------------
+def fig_sky_validation(vdir, out):
+    """Measured vs predicted sky infrared at Solar Village (results_validation/sky_hours.csv)."""
+    d = pd.read_csv(os.path.join(vdir, "sky_hours.csv"))
+    fig, ax = plt.subplots(figsize=(5.2, 4.6))
+    lo = min(d["lwd"].min(), d["lwd_bf1982"].min(), d["lwd_bm1984"].min()) - 8
+    hi = max(d["lwd"].max(), d["lwd_bf1982"].max(), d["lwd_bm1984"].max()) + 8
+    ax.plot([lo, hi], [lo, hi], color=INK2, lw=1.1, zorder=1)
+    ax.text(hi - 30, hi - 34, "perfect agreement", ha="center", va="top", fontsize=8.5, color=INK2,
+            rotation=45, rotation_mode="anchor")
+    for col, c, mk, lab in [("lwd_bm1984", BLUE, "o", "Eq. 2, Berdahl & Martin [26] (main)"),
+                            ("lwd_bf1982", ORANGE, "^", "Berdahl & Fromberg [23] (alternative)")]:
+        bias = (d[col] - d["lwd"]).mean()
+        rmse = np.sqrt(((d[col] - d["lwd"]) ** 2).mean())
+        ax.scatter(d["lwd"], d[col], s=9, marker=mk, color=c, alpha=0.55, lw=0,
+                   label=f"{lab}\nbias {'about 0' if abs(bias) < 0.5 else f'{bias:+.0f}'}, RMSE {rmse:.0f} W/m²", zorder=2)
+    ax.set_xlim(lo, hi)
+    ax.set_ylim(lo, hi)
+    ax.set_aspect("equal")
+    ax.set_xlabel("Measured sky infrared (W/m²)")
+    ax.set_ylabel("Predicted sky infrared (W/m²)")
+    _clean(ax, "both")
+    ax.legend(frameon=False, fontsize=8.5, loc="lower right", markerscale=1.8, labelspacing=0.9)
+    fig.savefig(os.path.join(out, "fig_sky_validation.png"))
     plt.close(fig)
 
 
@@ -267,4 +295,7 @@ if __name__ == "__main__":
     print(fig_climate(a.out))
     fig_flowchart(a.out)
     fig_heat_balance(a.out)
+    vdir = os.path.join(HERE, "results_validation")
+    if os.path.exists(os.path.join(vdir, "sky_hours.csv")):
+        fig_sky_validation(vdir, a.out)
     print("Figures written to", a.out)

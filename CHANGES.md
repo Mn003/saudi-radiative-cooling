@@ -54,3 +54,44 @@ New files
 - New `uncertainty.py`: medians for all 54 combinations of alpha and epsilon (+/-0.02), plate length (0.1, 1, 10 m) and sky model; reports robust sub-ambient predictions and which material pairs are distinguishable.
 - New `threshold_uncertainty.py`: range of the reflectance threshold over the same uncertainties.
 - `make_figures.py`: Figure 4 shows the uncertainty range; Figure 5 shows the threshold range; the flowchart shows the uncertainty analysis and the rooftop test.
+
+## December 2026 (after the electronic stage)
+- `validate_solar_village.py`: compares both sky models with measured sky infrared at KACST's Solar Village
+  (BSRN, PANGAEA doi:10.1594/PANGAEA.932870), June–August 1999–2002. Clear, sunny hours chosen by fixed rules
+  (SWD > 600 W/m2, diffuse fraction < 0.20, LWD std < 5 W/m2): 936 hours. Eq. 2 (Berdahl & Fromberg) bias
+  +22 W/m2, RMSE 23; Berdahl & Martin bias about 0, RMSE 5. Nothing in the model was changed.
+- `dust_margin.py`: extra absorptance each material can take before its median surface reaches air temperature.
+- `make_figures.py`: Figure 7 (sky validation); flowchart validation box updated.
+
+## 2 December 2026: main sky model switched to Berdahl & Martin (1984)
+- Why: the Solar Village check above (Berdahl & Fromberg 1982 bias +22 W/m2; Berdahl & Martin 1984 bias about 0),
+  and the mentor's advice (Dr. Binash Imteyaz). Because the Solar Village data guided this choice, that check is
+  no longer independent; the cooling-power comparison will be.
+- `PRC.py`: `MAIN_SKY = "bm1984"`. The 24-hour fit eps = 0.711 + 0.56(Tdp/100) + 0.73(Tdp/100)^2 + 0.013 cos(2 pi t/24),
+  t = apparent solar time (new `solar_time()`, equation of time + longitude). Tdp limited to the fitted range
+  (-20 to 30 C); no clip on the output. No pressure correction. `bf1982` kept as the alternative (still clipped 0.70-0.95).
+- `load_epw_weather` stores latitude, longitude, time zone and elevation from the EPW header (`df.attrs`).
+- `analysis_summer.py`, `uncertainty.py`, `dust_margin.py`, `validate_solar_village.py`: use solar time; central
+  values use `PRC.MAIN_SKY`. The 54-combination uncertainty set is unchanged (both sky models are still in it).
+- `app.py`: passes solar time to the solver.
+- All results and Figures 3, 4, 5 and 7 regenerated. Nothing was fitted or tuned.
+- Backup of the previous version: folder fixed_bf1982_backup (not in the zip).
+- make_fig6b.py: redraws the tool's daily-profile chart (Figure 6, lower panel) with the current model, using app.py's own plotting code.
+
+## 4 December 2026: checks requested by the mentor (Dr. Binash Imteyaz)
+- Sky-emissivity floor: the 1982 correlation was limited to 0.70-0.95; this limit never applied to any
+  selected hour (Solar Village 936 hours, four stations 1,209 hours), so it was removed and both
+  correlations are now applied as published. The 1984 correlation (Eq. 2) never had an output limit; it
+  gives values below 0.70 in 101 Solar Village hours and 45 Al Baha hours, which were always used as they are.
+  All results are identical (re-run: envelope, pairs, dust margin and Solar Village summary unchanged).
+- Plate length and the reflectance threshold: recomputed at L = 0.1, 1 and 10 m; largest difference
+  0.00004 in alpha (solver tolerance 0.0001). At the threshold the surface equals the air, so convection is
+  zero. L is no longer part of the threshold range (threshold_uncertainty.py now checks this and saves
+  results_uncertainty/threshold_length_check.csv). The dust margin is independent of L for the same reason.
+- Alpha uncertainty: the sources give solar reflectance to 0.5% (Li et al. 2021, 2020) and +/-0.03
+  (Mandal et al. 2018); emissivity to +/-0.02 in all three. uncertainty.py keeps +/-0.02 for alpha as a
+  cautious bound and accepts ALPHA_DELTA for tighter cases:
+    ALPHA_DELTA=0.01  UNC_OUT=results_uncertainty_a001  python uncertainty.py
+    ALPHA_DELTA=0.005 UNC_OUT=results_uncertainty_a0005 python uncertainty.py
+  At +/-0.01, BaSO4 paint stays cooler than CaCO3 paint in every combination at all four stations
+  (smallest gap 0.04-0.07 C); no other pair of PDRC materials separates.

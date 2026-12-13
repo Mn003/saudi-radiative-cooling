@@ -54,18 +54,21 @@ SKY = "clear"  # set from the command line in main()
 
 
 def select_hours(df, ghi_min, months, sky=None):
-    """Rows: air temp, RH, GHI, wind, pressure, solar hour (EPW hour - 0.5)."""
+    """Rows: air temp, RH, GHI, wind, pressure, apparent solar time at mid-hour."""
     sky = SKY if sky is None else sky
     mask = (df[COLS["month"]].isin(months)) & (df[COLS["ghi"]] > ghi_min)
     if sky == "clear":
         mask &= (df[COLS["tot"]] == 0) & (df[COLS["opq"]] == 0)
     sel = df[mask]
     out = sel[[COLS["t"], COLS["rh"], COLS["ghi"], COLS["wind"], COLS["p"], COLS["hour"]]].to_numpy(dtype=float)
-    out[:, 5] -= 0.5  # EPW hour N covers N-1..N; use the middle of the hour
+    out[:, 5] -= 0.5  # EPW hour N covers N-1..N; use the middle of the hour (local standard time)
+    if "longitude" in df.attrs:  # convert to apparent solar time, as the sky model requires
+        doy = pd.to_datetime(dict(year=2001, month=sel[COLS["month"]], day=sel[COLS["day"]])).dt.dayofyear.to_numpy()
+        out[:, 5] = PRC.solar_time(out[:, 5], doy, df.attrs["longitude"], df.attrs["utc_offset"])
     return out
 
 
-def delta_t(hours, alpha, eps, length, sky_model="bf1982"):
+def delta_t(hours, alpha, eps, length, sky_model=None):
     """Surface minus air temperature (K) for each selected hour."""
     out = np.empty(len(hours))
     for i, (t, rh, ghi, wind, p, hr) in enumerate(hours):

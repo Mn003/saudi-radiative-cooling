@@ -43,10 +43,24 @@ city_profiles = {
 }
 
 
+# Main clear-sky model (December 2026): Berdahl & Martin (1984), chosen after the
+# comparison with measured sky infrared at KACST's Solar Village (validate_solar_village.py),
+# on the advice of the project mentor. Berdahl & Fromberg (1982) is kept as the alternative.
+MAIN_SKY = "bm1984"
+
+
+def solar_time(local_hour, day_of_year, longitude_deg, utc_offset_h):
+    """Apparent solar time (h) from local standard time: longitude and equation-of-time corrections
+    (equation of time in minutes, Spencer-type approximation: 9.87 sin 2B - 7.53 cos B - 1.5 sin B)."""
+    b = 2.0 * np.pi * (day_of_year - 81) / 364.0
+    eot_min = 9.87 * np.sin(2 * b) - 7.53 * np.cos(b) - 1.5 * np.sin(b)
+    return local_hour + (4.0 * (longitude_deg - 15.0 * utc_offset_h) + eot_min) / 60.0
+
+
 # ==========================================
 # THERMODYNAMIC & PHYSICAL SOLVER FUNCTIONS
 # ==========================================
-def calculate_sky_emissivity(temp_celsius, relative_humidity, sky_model="bf1982", solar_hour=None):
+def calculate_sky_emissivity(temp_celsius, relative_humidity, sky_model=None, solar_hour=None):
     """
     Clear-sky emissivity from the dew point (linear dew-point correlation,
     eps_sky = 0.741 + 0.0062 * T_dew, T_dew in °C).
@@ -58,8 +72,11 @@ def calculate_sky_emissivity(temp_celsius, relative_humidity, sky_model="bf1982"
     Berdahl & Martin.) The exact daytime coefficients were not checked because the
     full text was not accessible. The dew point is obtained from air temperature and relative
     humidity with the Magnus-Tetens formula. Clouds are NOT included
-    (clear-sky assumption). The result is limited to 0.70-0.95.
+    (clear-sky assumption). Both correlations are applied as published, with no limit on
+    the result (December 2026: the former 0.70-0.95 limit on the 1982 form was removed; it never
+    applied to any selected hour).
     """
+    sky_model = MAIN_SKY if sky_model is None else sky_model
     a, b = 17.27, 237.7
     alpha = ((a * temp_celsius) / (b + temp_celsius)) + np.log(max(relative_humidity, 1e-3) / 100.0)
     temp_dew = (b * alpha) / (a - alpha)
@@ -69,14 +86,16 @@ def calculate_sky_emissivity(temp_celsius, relative_humidity, sky_model="bf1982"
         # Berdahl & Martin (1984), Solar Energy 32, 663-664 (LBL-15367 preprint, Eqs. 2-3):
         # 24-hour clear-sky average eps = 0.711 + 0.56 (Tdp/100) + 0.73 (Tdp/100)^2,
         # plus the diurnal term 0.013 cos(2*pi*t/24), t = solar time in hours.
-        # Used only as a second, independent sky model for the uncertainty analysis.
-        x = temp_dew / 100.0
+        # Main model since December 2026. Applied as published: the dew point is limited to the
+        # stated range of validity (-20 to 30 degC) and the result is not clipped further.
+        x = float(np.clip(temp_dew, -20.0, 30.0)) / 100.0
         sky_emissivity = 0.711 + 0.56 * x + 0.73 * x * x
         if solar_hour is not None:
             sky_emissivity += 0.013 * np.cos(2.0 * np.pi * solar_hour / 24.0)
+        return float(sky_emissivity)
     else:
         raise ValueError(f"unknown sky_model: {sky_model}")
-    return float(np.clip(sky_emissivity, 0.70, 0.95))
+    return float(sky_emissivity)
 
 
 def calculate_convective_coefficient(wind_speed, temp_celsius, relative_humidity, length=1.0,
@@ -127,7 +146,7 @@ def calculate_convective_coefficient(wind_speed, temp_celsius, relative_humidity
 
 
 def solve_equilibrium_temperature(temp_air_k, ghi_val, wind_speed, rel_hum, emissivity, absorptivity,
-                                  length=1.0, pressure_pa=SEA_LEVEL_PRESSURE_PA, sky_model="bf1982",
+                                  length=1.0, pressure_pa=SEA_LEVEL_PRESSURE_PA, sky_model=None,
                                   solar_hour=None):
     """
     Steady-state energy balance of a passive, sky-facing horizontal surface:
@@ -210,6 +229,10 @@ def load_epw_weather(city_name):
         raise FileNotFoundError(f"Weather file not found: {file_path}")
 
     df = pd.read_csv(file_path, skiprows=8, header=None)
+    with open(file_path, encoding="utf-8", errors="replace") as f:
+        loc = f.readline().strip().split(",")
+    df.attrs["latitude"], df.attrs["longitude"] = float(loc[6]), float(loc[7])
+    df.attrs["utc_offset"], df.attrs["elevation"] = float(loc[8]), float(loc[9])
     cols = [epwDryBulbTempCol, epwDewPointCol, epwRelHumidityCol, epwPressureCol, epwGhiCol, epwWindSpeedCol,
             epwTotalSkyCoverCol, epwOpaqueSkyCoverCol]
     for c in cols:

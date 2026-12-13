@@ -1,0 +1,41 @@
+station,material,sky_model,alpha_clean,epsilon,alpha_max,reflectance_min_pct,dust_margin
+Dhahran,BaSO4-acrylic paint,bf1982,0.019,0.95,0.089,91.1,0.07
+Dhahran,BaSO4-acrylic paint,bm1984,0.019,0.95,0.1053,89.5,0.0863
+Dhahran,BaSO4 nanoparticle film,bf1982,0.024,0.96,0.0899,91.0,0.0659
+Dhahran,BaSO4 nanoparticle film,bm1984,0.024,0.96,0.1065,89.4,0.0825
+Dhahran,CaCO3 paint,bf1982,0.045,0.94,0.088,91.2,0.043
+Dhahran,CaCO3 paint,bm1984,0.045,0.94,0.1043,89.6,0.0593
+Dhahran,Hierarchically porous P(VdF-HFP) coating,bf1982,0.04,0.97,0.0909,90.9,0.0509
+Dhahran,Hierarchically porous P(VdF-HFP) coating,bm1984,0.04,0.97,0.1076,89.2,0.0676
+Dhahran,Commercial white paint (control),bf1982,0.128,0.95,0.089,91.1,-0.039
+Dhahran,Commercial white paint (control),bm1984,0.128,0.95,0.1053,89.5,-0.0227
+Jeddah,BaSO4-acrylic paint,bf1982,0.019,0.95,0.0761,92.4,0.0571
+Jeddah,BaSO4-acrylic paint,bm1984,0.019,0.95,0.0877,91.2,0.0687
+Jeddah,BaSO4 nanoparticle film,bf1982,0.024,0.96,0.0769,92.3,0.0529
+Jeddah,BaSO4 nanoparticle film,bm1984,0.024,0.96,0.0887,91.1,0.0647
+Jeddah,CaCO3 paint,bf1982,0.045,0.94,0.0753,92.5,0.0303
+Jeddah,CaCO3 paint,bm1984,0.045,0.94,0.0868,91.3,0.0418
+Jeddah,Hierarchically porous P(VdF-HFP) coating,bf1982,0.04,0.97,0.0777,92.2,0.0377
+Jeddah,Hierarchically porous P(VdF-HFP) coating,bm1984,0.04,0.97,0.0896,91.0,0.0496
+Jeddah,Commercial white paint (control),bf1982,0.128,0.95,0.0761,92.4,-0.0519
+Jeddah,Commercial white paint (control),bm1984,0.128,0.95,0.0877,91.2,-0.0403
+Al Wajh,BaSO4-acrylic paint,bf1982,0.019,0.95,0.072,92.8,0.053
+Al Wajh,BaSO4-acrylic paint,bm1984,0.019,0.95,0.0852,91.5,0.0662
+Al Wajh,BaSO4 nanoparticle film,bf1982,0.024,0.96,0.0727,92.7,0.0487
+Al Wajh,BaSO4 nanoparticle film,bm1984,0.024,0.96,0.0861,91.4,0.0621
+Al Wajh,CaCO3 paint,bf1982,0.045,0.94,0.0712,92.9,0.0262
+Al Wajh,CaCO3 paint,bm1984,0.045,0.94,0.0843,91.6,0.0393
+Al Wajh,Hierarchically porous P(VdF-HFP) coating,bf1982,0.04,0.97,0.0735,92.7,0.0335
+Al Wajh,Hierarchically porous P(VdF-HFP) coating,bm1984,0.04,0.97,0.087,91.3,0.047
+Al Wajh,Commercial white paint (control),bf1982,0.128,0.95,0.072,92.8,-0.056
+Al Wajh,Commercial white paint (control),bm1984,0.128,0.95,0.0852,91.5,-0.0428
+Al Baha,BaSO4-acrylic paint,bf1982,0.019,0.95,0.1314,86.9,0.1124
+Al Baha,BaSO4-acrylic paint,bm1984,0.019,0.95,0.1545,84.6,0.1355
+Al Baha,BaSO4 nanoparticle film,bf1982,0.024,0.96,0.1328,86.7,0.1088
+Al Baha,BaSO4 nanoparticle film,bm1984,0.024,0.96,0.1561,84.4,0.1321
+Al Baha,CaCO3 paint,bf1982,0.045,0.94,0.13,87.0,0.085
+Al Baha,CaCO3 paint,bm1984,0.045,0.94,0.1528,84.7,0.1078
+Al Baha,Hierarchically porous P(VdF-HFP) coating,bf1982,0.04,0.97,0.1342,86.6,0.0942
+Al Baha,Hierarchically porous P(VdF-HFP) coating,bm1984,0.04,0.97,0.1577,84.2,0.1177
+Al Baha,Commercial white paint (control),bf1982,0.128,0.95,0.1314,86.9,0.0034
+Al Baha,Commercial white paint (control),bm1984,0.128,0.95,0.1545,84.6,0.0265

@@ -1,0 +1,21 @@
+station,material,n_hours,central,low,high,robust_subambient
+Dhahran,BaSO4-acrylic paint,584,-3.383,-3.669,-1.218,True
+Dhahran,BaSO4 nanoparticle film,584,-3.205,-3.475,-1.137,True
+Dhahran,CaCO3 paint,584,-2.282,-2.569,-0.705,True
+Dhahran,Hierarchically porous P(VdF-HFP) coating,584,-2.605,-2.868,-0.852,True
+Dhahran,Commercial white paint (control),584,0.91,0.295,1.838,False
+Jeddah,BaSO4-acrylic paint,164,-3.232,-3.511,-1.16,True
+Jeddah,BaSO4 nanoparticle film,164,-3.034,-3.323,-1.063,True
+Jeddah,CaCO3 paint,164,-1.997,-2.306,-0.55,True
+Jeddah,Hierarchically porous P(VdF-HFP) coating,164,-2.341,-2.63,-0.72,True
+Jeddah,Commercial white paint (control),164,1.795,0.747,2.704,False
+Al Wajh,BaSO4-acrylic paint,178,-2.695,-2.98,-0.935,True
+Al Wajh,BaSO4 nanoparticle film,178,-2.517,-2.779,-0.848,True
+Al Wajh,CaCO3 paint,178,-1.582,-1.85,-0.406,True
+Al Wajh,Hierarchically porous P(VdF-HFP) coating,178,-1.878,-2.15,-0.55,True
+Al Wajh,Commercial white paint (control),178,1.786,0.743,2.685,False
+Al Baha,BaSO4-acrylic paint,283,-6.962,-7.347,-2.619,True
+Al Baha,BaSO4 nanoparticle film,283,-6.753,-7.132,-2.515,True
+Al Baha,CaCO3 paint,283,-5.58,-5.956,-1.92,True
+Al Baha,Hierarchically porous P(VdF-HFP) coating,283,-6.02,-6.397,-2.138,True
+Al Baha,Commercial white paint (control),283,-1.326,-1.742,0.226,False

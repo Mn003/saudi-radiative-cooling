@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 # ==========================================
 # DIRECT IMPORT FROM PHYSICS ENGINE (PRC.py)
 # ==========================================
+import PRC
 from PRC import (
     epwDryBulbTempCol,
     epwRelHumidityCol,
@@ -261,6 +262,16 @@ ghi_wm2 = float(scenario_row[epwGhiCol])
 wind_ms = float(scenario_row[epwWindSpeedCol])
 pressure_pa = float(scenario_row[epwPressureCol])  # station pressure from the EPW file
 tair_k = tair_c + 273.15
+
+
+def _solar_hour(row):
+    """Apparent solar time at mid-hour (the 1984 sky formula has a small time-of-day term)."""
+    doy = pd.Timestamp(2001, int(row[1]), int(row[2])).dayofyear
+    return PRC.solar_time(float(row[3]) - 0.5, doy, weather_df.attrs.get("longitude", 45.0),
+                          weather_df.attrs.get("utc_offset", 3.0))
+
+
+solar_hour = _solar_hour(scenario_row)
 month_names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 hour_label = f"{int(scenario_row[2])} {month_names[int(scenario_row[1]) - 1]}, hour ending {int(scenario_row[3]):02d}:00 (typical year)"
 
@@ -414,7 +425,8 @@ mats_now = get_current_materials()
 if mats_now:
     for mat in mats_now:
         eq_c = solve_equilibrium_temperature(tair_k, ghi_wm2, wind_ms, rh_pct, mat["eps"], mat["alp"],
-                                             length=surface_length, pressure_pa=pressure_pa)
+                                             length=surface_length, pressure_pa=pressure_pa,
+                                             solar_hour=solar_hour)
         delta = eq_c - tair_c
         is_cooling = delta < 0
         status_str = f"Below air temperature ({delta:+.2f}°C)" if is_cooling else f"Above air temperature ({delta:+.2f}°C)"
@@ -494,7 +506,7 @@ if st.session_state["active_plot"] and materials_mat:
         
         for i, mat in enumerate(materials_mat):
             sim_profile = [
-                solve_equilibrium_temperature(row[epwDryBulbTempCol] + 273.15, row[epwGhiCol], row[epwWindSpeedCol], row[epwRelHumidityCol], mat["eps"], mat["alp"], length=surface_length, pressure_pa=row[epwPressureCol])
+                solve_equilibrium_temperature(row[epwDryBulbTempCol] + 273.15, row[epwGhiCol], row[epwWindSpeedCol], row[epwRelHumidityCol], mat["eps"], mat["alp"], length=surface_length, pressure_pa=row[epwPressureCol], solar_hour=_solar_hour(row))
                 for _, row in day_df.iterrows()
             ]
             ax1.plot(hours, sim_profile, color=colors[i % 3], linestyle='-', lw=2.2, label=f"{mat['name']} (ε={mat['eps']}, α={mat['alp']})")
@@ -542,11 +554,11 @@ if st.session_state["active_plot"] and materials_mat:
 
         for i, mat in enumerate(materials_mat):
             # Left Subplot: Solar Load Sweep
-            ghi_results = [solve_equilibrium_temperature(tair_k, g, wind_ms, rh_pct, mat["eps"], mat["alp"], length=surface_length, pressure_pa=pressure_pa) for g in ghi_sweep]
+            ghi_results = [solve_equilibrium_temperature(tair_k, g, wind_ms, rh_pct, mat["eps"], mat["alp"], length=surface_length, pressure_pa=pressure_pa, solar_hour=solar_hour) for g in ghi_sweep]
             ax1.plot(ghi_sweep, ghi_results, color=colors[i % 3], linestyle='-', lw=2.2, label=mat["name"])
 
             # Right Subplot: Wind Speed Sweep
-            wind_results = [solve_equilibrium_temperature(tair_k, ghi_wm2, w, rh_pct, mat["eps"], mat["alp"], length=surface_length, pressure_pa=pressure_pa) for w in wind_sweep]
+            wind_results = [solve_equilibrium_temperature(tair_k, ghi_wm2, w, rh_pct, mat["eps"], mat["alp"], length=surface_length, pressure_pa=pressure_pa, solar_hour=solar_hour) for w in wind_sweep]
             ax2.plot(wind_sweep, wind_results, color=colors[i % 3], linestyle='-', lw=2.2, label=mat["name"])
 
         ax1.axhline(tair_c, color='black', linestyle='--', alpha=0.7, label=f"Ambient Baseline ({tair_c:.2f}°C)")

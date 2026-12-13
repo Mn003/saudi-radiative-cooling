@@ -1,0 +1,41 @@
+station,cooler,warmer,central_gap,gap_min,gap_max,distinguishable
+Dhahran,BaSO4-acrylic paint,BaSO4 nanoparticle film,0.178,-0.784,1.142,False
+Dhahran,BaSO4-acrylic paint,CaCO3 paint,1.1,0.06,2.058,True
+Dhahran,BaSO4-acrylic paint,Hierarchically porous P(VdF-HFP) coating,0.778,-0.159,1.757,False
+Dhahran,BaSO4-acrylic paint,Commercial white paint (control),4.293,1.611,5.296,True
+Dhahran,BaSO4 nanoparticle film,CaCO3 paint,0.923,-0.03,1.881,False
+Dhahran,BaSO4 nanoparticle film,Hierarchically porous P(VdF-HFP) coating,0.6,-0.338,1.579,False
+Dhahran,BaSO4 nanoparticle film,Commercial white paint (control),4.115,1.534,5.109,True
+Dhahran,Hierarchically porous P(VdF-HFP) coating,CaCO3 paint,0.322,-0.647,1.256,False
+Dhahran,CaCO3 paint,Commercial white paint (control),3.192,1.1,4.174,True
+Dhahran,Hierarchically porous P(VdF-HFP) coating,Commercial white paint (control),3.515,1.248,4.476,True
+Jeddah,BaSO4-acrylic paint,BaSO4 nanoparticle film,0.198,-0.834,1.233,False
+Jeddah,BaSO4-acrylic paint,CaCO3 paint,1.235,0.073,2.284,True
+Jeddah,BaSO4-acrylic paint,Hierarchically porous P(VdF-HFP) coating,0.891,-0.147,1.94,False
+Jeddah,BaSO4-acrylic paint,Commercial white paint (control),5.027,1.937,6.132,True
+Jeddah,BaSO4 nanoparticle film,CaCO3 paint,1.037,-0.023,2.085,False
+Jeddah,BaSO4 nanoparticle film,Hierarchically porous P(VdF-HFP) coating,0.694,-0.347,1.741,False
+Jeddah,BaSO4 nanoparticle film,Commercial white paint (control),4.829,1.848,5.934,True
+Jeddah,Hierarchically porous P(VdF-HFP) coating,CaCO3 paint,0.343,-0.732,1.397,False
+Jeddah,CaCO3 paint,Commercial white paint (control),3.793,1.352,4.92,True
+Jeddah,Hierarchically porous P(VdF-HFP) coating,Commercial white paint (control),4.136,1.518,5.246,True
+Al Wajh,BaSO4-acrylic paint,BaSO4 nanoparticle film,0.178,-0.778,1.158,False
+Al Wajh,BaSO4-acrylic paint,CaCO3 paint,1.113,0.062,2.06,True
+Al Wajh,BaSO4-acrylic paint,Hierarchically porous P(VdF-HFP) coating,0.817,-0.132,1.793,False
+Al Wajh,BaSO4-acrylic paint,Commercial white paint (control),4.481,1.729,5.554,True
+Al Wajh,BaSO4 nanoparticle film,CaCO3 paint,0.935,-0.021,1.869,False
+Al Wajh,BaSO4 nanoparticle film,Hierarchically porous P(VdF-HFP) coating,0.639,-0.335,1.599,False
+Al Wajh,BaSO4 nanoparticle film,Commercial white paint (control),4.302,1.654,5.377,True
+Al Wajh,Hierarchically porous P(VdF-HFP) coating,CaCO3 paint,0.296,-0.655,1.237,False
+Al Wajh,CaCO3 paint,Commercial white paint (control),3.368,1.209,4.42,True
+Al Wajh,Hierarchically porous P(VdF-HFP) coating,Commercial white paint (control),3.663,1.354,4.716,True
+Al Baha,BaSO4-acrylic paint,BaSO4 nanoparticle film,0.209,-1.072,1.441,False
+Al Baha,BaSO4-acrylic paint,CaCO3 paint,1.382,0.042,2.653,True
+Al Baha,BaSO4-acrylic paint,Hierarchically porous P(VdF-HFP) coating,0.942,-0.306,2.207,False
+Al Baha,BaSO4-acrylic paint,Commercial white paint (control),5.636,2.094,6.916,True
+Al Baha,BaSO4 nanoparticle film,CaCO3 paint,1.173,-0.072,2.467,False
+Al Baha,BaSO4 nanoparticle film,Hierarchically porous P(VdF-HFP) coating,0.733,-0.49,2.021,False
+Al Baha,BaSO4 nanoparticle film,Commercial white paint (control),5.426,2.002,6.73,True
+Al Baha,Hierarchically porous P(VdF-HFP) coating,CaCO3 paint,0.44,-0.865,1.701,False
+Al Baha,CaCO3 paint,Commercial white paint (control),4.253,1.385,5.547,True
+Al Baha,Hierarchically porous P(VdF-HFP) coating,Commercial white paint (control),4.694,1.624,5.964,True
